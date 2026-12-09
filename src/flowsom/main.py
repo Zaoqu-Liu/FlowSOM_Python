@@ -199,7 +199,7 @@ class FlowSOM:
             )
         cluster_median_values.sort_index(inplace=True)
         # create values for cluster_data
-        cluster_mudata = ad.AnnData(cluster_median_values.values)
+        cluster_mudata = ad.AnnData(cluster_median_values.to_numpy(copy=True))  # a copy: pandas 3 hands out read-only arrays, and X is written to below for empty nodes
         cluster_mudata.var_names = self.mudata["cell_data"].var_names
         # standard deviation of cells per cluster
         sd_values = []
